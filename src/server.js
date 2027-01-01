@@ -4,6 +4,8 @@ import helmet from 'helmet';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import rateLimit from 'express-rate-limit';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { pool } from './db.js';
 
 import authRoutes from './routes/auth.js';
@@ -16,10 +18,11 @@ if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
 }
 
 const app = express();
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 app.disable('x-powered-by');
 app.use(helmet({ contentSecurityPolicy: false }));
-app.use(cors({ origin: process.env.FRONTEND_ORIGIN, credentials: true }));
+app.use(cors({ origin: process.env.FRONTEND_ORIGIN || true, credentials: true }));
 app.use(express.json({ limit: '100kb' }));
 app.use(cookieParser());
 
@@ -39,13 +42,17 @@ app.get('/api/health', async (_req, res) => {
   try {
     await pool.query('SELECT 1');
     res.json({ ok: true, service: 'MubaP2P API' });
-  } catch {
+  } catch (error) {
+    console.error('Database health check failed:', error.message);
     res.status(503).json({ ok: false });
   }
 });
 
-// Display the website
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, '../public')));
+
+app.get('/', (_req, res) => {
+  res.sendFile(path.join(__dirname, '../public/index.html'));
+});
 
 const port = Number(process.env.PORT || 10000);
 
