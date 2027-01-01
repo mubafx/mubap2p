@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141920">
+<title>MubaP2P | USDT Marketplace</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#141920;color:#f5f7fa;font-family:Arial,sans-serif}
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #303a46}
+.logo{font-size:24px;font-weight:800;color:#f5c542}
+nav a{color:#ddd;text-decoration:none;margin-left:18px;font-size:14px}
+main{max-width:1050px;margin:auto;padding:35px 18px}
+.hero{text-align:center;padding:35px 0}
+.hero h1{font-size:36px;margin:0 0 12px}
+.hero p{color:#aab4c1}
+.actions{display:flex;justify-content:center;gap:12px;margin-top:25px}
+button{border:0;border-radius:8px;padding:13px 22px;font-weight:bold;cursor:pointer}
+.buy{background:#f5c542;color:#151920}
+.sell{background:#263442;color:white}
+.panel{background:#1f2731;border:1px solid #303a46;border-radius:12px;padding:20px;margin-top:25px}
+h2{font-size:20px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:15px 8px;border-bottom:1px solid #35404c;font-size:14px}
+th{color:#9eabb9}
+.green{color:#38d996}
+footer{text-align:center;color:#84909d;padding:35px}
+@media(max-width:600px){.hero h1{font-size:27px}nav a{margin-left:8px;font-size:12px}th,td{padding:12px 4px;font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">MubaP2P</div>
+<nav>
+<a href="#market">Market</a>
+<a href="#about">About</a>
+</nav>
+</header>
+<main>
+<section class="hero">
+<h1>Trade USDT with Confidence</h1>
+<p>Your peer-to-peer USDT marketplace.</p>
+<div class="actions">
+<button class="buy" onclick="showMessage('Buy USDT')">Buy USDT</button>
+<button class="sell" onclick="showMessage('Sell USDT')">Sell USDT</button>
+</div>
+</section>
+<section class="panel" id="market">
+<h2>USDT / ETB Marketplace</h2>
+<table>
+<thead><tr><th>Trader</th><th>Price</th><th>Available</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>MubaP2P</td><td>— ETB</td><td>— USDT</td><td class="green">Coming soon</td></tr>
+</tbody>
+</table>
+<p style="color:#9eabb9;font-size:13px">Live trading offers will appear here when marketplace services are connected.</p>
+</section>
+<section class="panel" id="about">
+<h2>About MubaP2P</h2>
+<p>A peer-to-peer marketplace concept for USDT and Ethiopian Birr.</p>
+</section>
+</main>
+<footer>© 2027 MubaP2P. All rights reserved.</footer>
+<script>
+function showMessage(action){
+alert(action+" will be available after account and trading services are connected.");
+}
+</script>
+</body>
+</html>
